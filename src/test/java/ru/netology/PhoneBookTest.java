@@ -1,6 +1,10 @@
 package ru.netology;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -27,4 +31,26 @@ public class PhoneBookTest {
         assertEquals("111", phoneBook.findByName("Alice"));
         assertEquals(null, phoneBook.findByName("Unknown"));
     }
+
+    private final ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+    private final PrintStream originalOut = System.out;
+
+    @BeforeEach
+    public void setUpStreams() {
+        System.setOut(new PrintStream(outContent));
+    }
+
+    @Test
+    public void testPrintAllNames() {
+        PhoneBook phoneBook = new PhoneBook();
+        phoneBook.add("Charlie", "333");
+        phoneBook.add("Alice", "111");
+        phoneBook.add("Bob", "222");
+
+        phoneBook.printAllNames();
+
+        String expectedOutput = "Alice\nBob\nCharlie\n";
+        assertEquals(expectedOutput, outContent.toString());
+    }
+
 }
