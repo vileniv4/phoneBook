@@ -1,6 +1,7 @@
 package ru.netology;
 
 import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class PhoneBookTest {
@@ -17,5 +18,13 @@ public class PhoneBookTest {
         phoneBook.add("Alice", "111");
         assertEquals("Alice", phoneBook.findByNumber("111"));
         assertEquals(null, phoneBook.findByNumber("999"));
+    }
+
+    @Test
+    public void testFindByName() {
+        PhoneBook phoneBook = new PhoneBook();
+        phoneBook.add("Alice", "111");
+        assertEquals("111", phoneBook.findByName("Alice"));
+        assertEquals(null, phoneBook.findByName("Unknown"));
     }
 }
