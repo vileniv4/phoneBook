@@ -1,7 +1,15 @@
 package ru.netology;
 
+import java.util.HashMap;
+import java.util.TreeMap;
+
 public class PhoneBook {
+    private TreeMap<String, String> nameToNumber = new TreeMap<>();
+    private HashMap<String, String> numberToName = new HashMap<>();
+
     public int add(String name, String number) {
-        return 0;
+        nameToNumber.put(name, number);
+        numberToName.put(number, name);
+        return nameToNumber.size();
     }
 }
